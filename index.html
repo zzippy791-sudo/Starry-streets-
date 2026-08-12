@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7c9df">
+<link rel="manifest" href="manifest.json">
+<title>Starry Street</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div>
+      <h1>✨ Starry Street</h1>
+      <p>your little role-play world</p>
+    </div>
+    <button class="icon" onclick="openCloset()">👗</button>
+  </header>
+
+  <main>
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="bubble">Welcome home, <b id="welcomeName">bestie</b> 💕</div>
+        <div class="avatar-card">
+          <div id="avatar" class="avatar">
+            <div class="hair"></div><div class="face">😊</div>
+            <div class="outfit">👚</div><div class="bottom">👖</div><div class="shoes">👟</div>
+          </div>
+          <div class="stats">
+            <h2 id="heroName">Your Character</h2>
+            <p id="personality">Sweet & curious</p>
+            <div class="coins">🪙 <span id="coins">250</span></div>
+          </div>
+        </div>
+      </div>
+
+      <h2>Where do you want to go?</h2>
+      <div class="places">
+        <button onclick="go('school')">🏫<span>School</span></button>
+        <button onclick="go('cafe')">☕<span>Café</span></button>
+        <button onclick="go('mall')">🛍️<span>Mall</span></button>
+        <button onclick="go('park')">🌳<span>Park</span></button>
+      </div>
+    </section>
+
+    <section id="characters" class="screen">
+      <h2>👯 Character Slots</h2>
+      <p class="muted">Create little characters for your world.</p>
+      <div id="slots" class="slots"></div>
+      <button class="primary" onclick="newCharacter()">＋ New Character</button>
+    </section>
+
+    <section id="closet" class="screen">
+      <h2>👗 Closet</h2>
+      <div class="tabs">
+        <button onclick="showCategory('hair')">💇 Hair</button>
+        <button onclick="showCategory('outfit')">👚 Tops</button>
+        <button onclick="showCategory('bottom')">👖 Bottoms</button>
+        <button onclick="showCategory('shoes')">👟 Shoes</button>
+      </div>
+      <div id="wardrobe" class="wardrobe"></div>
+    </section>
+
+    <section id="house" class="screen">
+      <h2>🏠 My House</h2>
+      <p class="muted">Tap a room to decorate it and tap furniture to interact.</p>
+      <div class="house-tabs">
+        <button onclick="showRoom('living')">🛋️ Living</button>
+        <button onclick="showRoom('bedroom')">🛏️ Bedroom</button>
+        <button onclick="showRoom('kitchen')">🍳 Kitchen</button>
+        <button onclick="showRoom('bathroom')">🛁 Bathroom</button>
+      </div>
+      <div id="room" class="room">
+        <div id="roomTitle" class="room-title"></div>
+        <div id="placedFurniture" class="placed-furniture"></div>
+      </div>
+      <div class="house-actions">
+        <button class="secondary" onclick="resetRoom()">↺ Reset room</button>
+        <button class="secondary" onclick="saveHouse();sceneToast('💾 House saved!')">💾 Save</button>
+      </div>
+      <h3>📦 Furniture</h3>
+      <p class="muted">Drag an item into the room. Drag placed items to move them.</p>
+      <div id="furniture" class="furniture"></div>
+      <h3>🎨 Customize</h3>
+      <div id="decor" class="decor"></div>
+      <button class="primary" onclick="buyDecor()">🪙 Buy a random decoration (25)</button>
+    </section>
+
+    <section id="story" class="screen">
+      <div class="location-title"><span id="locEmoji">📍</span><h2 id="locName">Location</h2></div>
+      <div class="scene" id="scene"></div>
+      <div id="choices" class="choices"></div>
+      <button class="secondary" onclick="go('home')">← Go home</button>
+    </section>
+  </main>
+
+  <nav>
+    <button onclick="go('home')">🏠<small>Home</small></button>
+    <button onclick="go('characters')">👯<small>People</small></button>
+    <button onclick="go('house')">🏠<small>House</small></button>
+    <button onclick="openCloset()">👗<small>Closet</small></button>
+  </nav>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
